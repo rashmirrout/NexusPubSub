@@ -1,0 +1,34 @@
+# ============================================================================
+# NexusPubSub CMake Package Configuration File
+# ============================================================================
+#
+# This file is installed to allow other CMake projects to find NexusPubSub
+# using find_package(NexusPubSub).
+#
+# Usage in downstream project:
+#
+#   find_package(NexusPubSub REQUIRED)
+#   target_link_libraries(my_app PRIVATE Nexus::nexus_core)
+#
+# Copyright (c) 2024 NexusPubSub Contributors
+# License: MIT
+# ============================================================================
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# Find required dependencies
+find_dependency(Threads REQUIRED)
+
+# Include the exported targets
+include("${CMAKE_CURRENT_LIST_DIR}/NexusPubSubTargets.cmake")
+
+# Check that required components are present
+check_required_components(NexusPubSub)
+
+# Provide some helpful variables
+set(NEXUSPUBSUB_FOUND TRUE)
+set(NEXUSPUBSUB_INCLUDE_DIRS "${PACKAGE_PREFIX_DIR}/include")
+set(NEXUSPUBSUB_LIBRARIES Nexus::nexus_core)
+set(NEXUSPUBSUB_VERSION "@PROJECT_VERSION@")

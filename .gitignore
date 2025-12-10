@@ -1,41 +1,66 @@
-# Prerequisites
-*.d
+# Build directories
+build/
+out/
+cmake-build-*/
+Build/
+Release/
+Debug/
+x64/
+x86/
 
-# Compiled Object files
-*.slo
-*.lo
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+.idea/
+*.swp
+*.swo
+*~
+
+# Compiled files
 *.o
 *.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
 *.a
 *.lib
-
-# Executables
+*.so
+*.so.*
+*.dylib
+*.dll
 *.exe
-*.out
-*.app
+*.pdb
+*.ilk
+*.exp
 
-# debug information files
-*.dwo
+# Coverage artifacts
+*.gcno
+*.gcda
+*.gcov
+coverage/
+lcov.info
+coverage.info
+*.profraw
+*.profdata
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+CTestTestfile.cmake
+Testing/
+install_manifest.txt
+compile_commands.json
+_deps/
+
+# Package config
+*Config.cmake
+*ConfigVersion.cmake
+*-config.cmake
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
